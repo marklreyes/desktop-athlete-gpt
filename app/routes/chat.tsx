@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { useLoaderData, type LoaderFunctionArgs } from "react-router-dom";
+import { useNavigate } from "react-router";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import ReactMarkdown from "react-markdown";
 import { VisuallyHidden } from "../components/VisuallyHidden";
 import { sanitizeInput } from "~/utils/sanitizer";

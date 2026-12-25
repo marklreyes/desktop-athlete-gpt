@@ -1,6 +1,6 @@
 import type { Route } from "./+types/home";
 import { useTheme } from "../context/ThemeContext";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { ChatLink } from "../components/ChatLink";
 import { trackEvent } from "../utils/trackEvent";
 import { VideoPlayer } from "../components/VideoPlayer";

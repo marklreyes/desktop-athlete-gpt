@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useTheme } from "../context/ThemeContext";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import type { ToastProps } from "../types/toast";
 import { trackEvent } from "~/utils/trackEvent";
 
