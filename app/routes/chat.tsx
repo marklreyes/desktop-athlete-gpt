@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { useLoaderData, type LoaderFunctionArgs } from "react-router-dom";
+import { useNavigate } from "react-router";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import ReactMarkdown from "react-markdown";
 import { VisuallyHidden } from "../components/VisuallyHidden";
 import { sanitizeInput } from "~/utils/sanitizer";
@@ -8,6 +8,7 @@ import type { Route } from "./+types/chat";
 import { useTheme } from "../context/ThemeContext";
 import { trackEvent } from "~/utils/trackEvent";
 import { AudioControls } from "~/components/AudioControls";
+import { CHAT_ENABLED, CHAT_OFFLINE_MESSAGE, SUPPORT_LINK } from "~/config/chat";
 
 interface Message {
   role: "user" | "assistant" | "system";
@@ -237,6 +238,8 @@ export default function Chat() {
 	}
 
 	const handleSendMessage = async (userMessage: string) => {
+		if (!CHAT_ENABLED) return;
+
 		const sanitizedMessage = sanitizeInput(userMessage);
 
 		if (!sanitizedMessage) {
@@ -517,6 +520,29 @@ export default function Chat() {
             >
               {/* Message content */}
               {(() => {
+				if (!CHAT_ENABLED) {
+				  return (
+					<p className="text-black">
+						👋 {CHAT_OFFLINE_MESSAGE}{" "}
+						<a
+							href={SUPPORT_LINK.to}
+							target="_blank"
+							rel="noopener noreferrer"
+							onClick={trackEvent("social_click", {
+								params: {
+									platform: "Buy Me A Coffee",
+									link_type: "profile",
+									component: "Chat Offline Message"
+								}
+							})}
+							className="underline font-bold"
+						>
+							{SUPPORT_LINK.text}
+						</a>!
+					</p>
+				  );
+				}
+
                 const assistantMessages = messages.filter((message) => message.role === "assistant");
                 // console.log("All assistant messages:", assistantMessages);
 
@@ -712,15 +738,15 @@ export default function Chat() {
 					setInputMessage(""); // Clear input after sending
                 }
               }}
-              placeholder="What workout today?"
+              placeholder={CHAT_ENABLED ? "What workout today?" : "Chat is offline"}
               maxLength={MAX_MESSAGE_LENGTH}
-              disabled={isLoading} // Only disable when isLoading is true
+              disabled={!CHAT_ENABLED || isLoading}
               className={`w-full text-black p-2 bg-white border focus:outline-none focus:ring-2 ${
-                isLoading ? "opacity-50" : ""
+                !CHAT_ENABLED || isLoading ? "opacity-50 cursor-not-allowed" : ""
               }`}
               aria-label="Message input"
               aria-describedby="char-count"
-              aria-disabled={isLoading}
+              aria-disabled={!CHAT_ENABLED || isLoading}
             />
             <button
               onClick={() => {
@@ -741,18 +767,20 @@ export default function Chat() {
 				})();
                 setInputMessage(""); // Clear input after sending
               }}
-              disabled={isLoading || !inputMessage.trim()} // Disable if isLoading or input is empty
+              disabled={!CHAT_ENABLED || isLoading || !inputMessage.trim()} // Disable if offline, loading or empty
               aria-busy={isLoading}
               aria-label={isLoading ? "Sending message..." : "Send message"}
               title={
-                isLoading
+                !CHAT_ENABLED
+                  ? "Chat is currently offline"
+                  : isLoading
                   ? "Message is being sent"
                   : !inputMessage.trim()
                   ? "Please enter a message"
                   : "Send message"
               }
               className={`w-full sm:w-auto px-4 py-2
-				cursor-pointer
+				${CHAT_ENABLED ? "cursor-pointer" : "cursor-not-allowed pointer-events-none"}
 				border-[${theme.primary}]
 				${theme.background}
 				text-[${theme.secondary}]

@@ -1,6 +1,7 @@
 import type { Route } from "./+types/home";
 import { useTheme } from "../context/ThemeContext";
-import { Link } from "react-router";
+import { ChatLink } from "~/components/ChatLink";
+import { SUPPORT_LINK } from "~/config/chat";
 import { trackEvent } from "~/utils/trackEvent";
 import { useState, useEffect } from "react";
 
@@ -121,8 +122,7 @@ export default function About() {
                 <p className="mb-3">
 									I developed this app to help busy individuals discover workouts that fit seamlessly into their daily routines. Driven by the belief that fitness should be accessible to all, I designed the experience to support users on their personal health journeys.
 								</p>
-				<Link
-					to="/chat"
+				<ChatLink
 					onClick={() => {
 						// Track the button click event
 						trackEvent('try_desktop_athlete_now_button', {
@@ -139,7 +139,7 @@ export default function About() {
 						audio.volume = 0.1; // Set volume to 10% (adjust this value between 0-1)
 						audio.play();
 					}}
-					className={`block text-center px-4 py-2 border-4
+					className={`block w-full text-center px-4 py-2 border-4
 						border-[${theme.primary}]
 						bg-[${theme.primary}]
 						text-white
@@ -150,7 +150,7 @@ export default function About() {
 						transition-all`}
 					>
 						Try Desktop Athlete Now!
-				</Link>
+				</ChatLink>
               </div>
 
               {/* Social links with 8-bit icons */}
@@ -244,7 +244,7 @@ export default function About() {
 
 			  <div className="flex justify-center md:justify-start">
 				<a
-					href="https://www.buymeacoffee.com/markreyes"
+					href={SUPPORT_LINK.to}
 					target="_blank"
 					onClick={trackEvent("social_click", {
 						params: {

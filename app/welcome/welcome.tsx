@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { ChatLink } from "~/components/ChatLink";
 import { useEffect, useState, useRef } from "react";
 import { useTheme } from "../context/ThemeContext";
 import "./welcome.css";
@@ -58,8 +58,7 @@ export function Welcome() {
 							</span>
 						)}
 					</p>
-					<Link
-						to="/chat"
+					<ChatLink
 						onClick={() => {
 							// Track the button click event
 							trackEvent("press_start_button", {
@@ -78,7 +77,7 @@ export function Welcome() {
 							audio.volume = 0.1; // Set volume to 10% (adjust this value between 0-1)
 							audio.play();
 						}}
-						className={`block text-center px-4 py-2 border-4
+						className={`block w-full text-center px-4 py-2 border-4
 							border-[${theme.primary}]
 							bg-[${theme.primary}]
 							text-[${theme.secondary}]
@@ -89,7 +88,7 @@ export function Welcome() {
 							transition-all`}
 					>
 						Press Start
-					</Link>
+					</ChatLink>
 					<div className="text-sm mt-4 text-white">
 						<p>
 							<strong>DISCLAIMER:</strong> Always consult with a physician before beginning any exercise program.

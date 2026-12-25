@@ -1,6 +1,7 @@
 import type { Route } from "./+types/home";
 import { useTheme } from "../context/ThemeContext";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
+import { ChatLink } from "../components/ChatLink";
 import { trackEvent } from "../utils/trackEvent";
 import { VideoPlayer } from "../components/VideoPlayer";
 import { useEffect, useState, useRef } from "react";
@@ -43,7 +44,7 @@ export default function Workout() {
 	const timerRef = useRef<NodeJS.Timeout | null>(null);
 
 	// Original document title (to restore later)
-	const originalTitleRef = useRef<string>(document.title);
+	const originalTitleRef = useRef<string>("");
 
 	// Format time remaining in MM:SS format
 	const formatTimeRemaining = (seconds: number): string => {
@@ -171,8 +172,11 @@ export default function Workout() {
 		})();
 	};
 
-	// Clean up interval and restore title on component unmount
+	// Save the original title on mount (document is unavailable during SSR),
+	// then clean up interval and restore title on component unmount
 	useEffect(() => {
+		originalTitleRef.current = document.title;
+
 		return () => {
 			if (timerRef.current) {
 				clearInterval(timerRef.current);
@@ -281,7 +285,7 @@ export default function Workout() {
 					onPlay={handlePlay}
 					onPause={handlePause}
 				/>
-				<Link to="/chat"
+				<ChatLink
 					onClick={() => {
 						trackEvent("return_to_chat", {
 						params: {
@@ -305,7 +309,7 @@ export default function Workout() {
 						transition-all`
 				}>
 					Back to Chat
-				</Link>
+				</ChatLink>
 			</div>
 		</div>
 	);
