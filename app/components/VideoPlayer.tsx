@@ -30,7 +30,8 @@ export function VideoPlayer({
 
 	return (
 	  <div className={`w-full h-0 pb-[56.25%] relative border-4`}>
-		<YouTube
+		{/* YouTube is browser-only. videoId is empty during SSR, so this also keeps it off the server */}
+		{videoId && <YouTube
 		  videoId={videoId}
 		  className="absolute top-0 left-0 w-full h-full"
 		  opts={{
@@ -110,7 +111,7 @@ export function VideoPlayer({
 				detail: { playerState, player: event.target }
 			}));
 		  }}
-		/>
+		/>}
 	  </div>
 	);
   }

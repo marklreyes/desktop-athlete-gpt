@@ -4,6 +4,8 @@ export interface ToastProps {
 	showToast: boolean;
 	setShowToast: (show: boolean) => void;
 	message: string;
+	storageKey?: string; // sessionStorage key that remembers the dismissal
+	position?: "middle" | "bottom";
 	link?: {
 		to: string;
 		text: string;

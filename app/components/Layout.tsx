@@ -12,6 +12,8 @@ import "./Layout.css";
 import { DefaultMeta } from "~/components/DefaultMeta";
 import GoogleAnalytics from "./GoogleAnalytics";
 import Notifications from "./Notifications"; // Import the Notifications component
+import { OfflineToast } from "./OfflineToast";
+import { CHAT_ENABLED } from "~/config/chat";
 
 export function Layout() {
 	const { isDarkMode, theme } = useTheme();
@@ -37,10 +39,12 @@ export function Layout() {
 				</div>
 				<div className="relative z-10">
 					<Outlet />
-					<Notifications /> {/* Add the Notifications component */}
+					{/* Workout reminders open the chat, so pause them while it is offline */}
+					{CHAT_ENABLED && <Notifications />}
 				</div>
 			</main>
 			<Footer />
+			{!CHAT_ENABLED && <OfflineToast />}
 			<ScrollRestoration />
 			<Scripts />
 		</body>
